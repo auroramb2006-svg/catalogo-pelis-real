@@ -1,40 +1,38 @@
-/* ===== PALETA (cambiando estos colores cambia toda la aplicación) ===== */
-
-/* Decisión: los colores en variables de :root, porque así se cambian desde un solo sitio
-   (y no escritos en cada regla, porque habría que buscarlos uno a uno) */
-:root {
-    --fondo: #0e0e10;
-    --caja: #18181c;
-    --texto: #f3eaff;
-    --rosa: #ff2a9d;
-    --cian: #19e6ff;
-    --amarillo: #ffd23f;
-    --tele: #e8dc5a;
-    --plastico: #111111;
-    --etiqueta: #f1e7cf;
-    --carton: #976935;
-    --mueble: #1c1c21;
-    --mueble-borde: #000000;
-    --balda: #ff2a9d;
-    --canto: #7a1450;
-}
-
-/* Modo claro: solo cambio los colores de la paleta */
+:root,
 [data-bs-theme="light"] {
-    --fondo: #f5f5f5;
+    --fondo: #fbf5ef;
     --caja: #ffffff;
-    --texto: #2a1640;
-    --rosa: #f877bc;
-    --cian: #81ecff;
-    --mueble: #dfdffd;
-    --mueble-borde: #bebdd3;
-    --etiqueta: #330e57;
-
-  
+    --texto: #4a3f55;
+    --rosa: #e58fb1;
+    --rosa-fuerte: #c06b92;
+    --azul: #6fb3cc;
+    --amarillo: #f2cf6b;
+    --tele: #f6e3a1;
+    --plastico: #e58fb1;
+    --carton: #ffffff;
+    --mueble: #ffffff;
+    --mueble-borde: #efe4d8;
+    --balda: #f6c1d4;
+    --canto: #e9a3bf;
+    --texto-estante: #4a3f55;
+    --generos-estante: var(--rosa-fuerte);
+    --negro: black;
+    --bs-danger-rgb: 229, 143, 177;
+    --bs-info-rgb: 111, 179, 204;
+    --bs-warning-rgb: 242, 207, 107;
 }
 
-
-/* ===== GENERAL ===== */
+[data-bs-theme="dark"] {
+    --rosa-fuerte: #f0a6c4;
+    --fondo: #25212b;
+    --caja: #2f2a37;
+    --texto: #f4eef7;
+    --mueble: #2f2a37;
+    --mueble-borde: #1d1a22;
+    --canto: #b9789a;
+    --texto-estante: #f4eef7;
+    --generos-estante: #f6c1d4;
+}
 
 body {
     font-family: "Rubik", sans-serif;
@@ -42,14 +40,10 @@ body {
     color: var(--texto);
 }
 
-/* letra de tele antigua */
 .pantalla {
     font-family: "VT323", monospace;
     font-size: 1.3rem;
 }
-
-
-/* ===== CABECERA ===== */
 
 .cabecera {
     background-color: var(--fondo);
@@ -59,14 +53,13 @@ body {
 .logo {
     font-family: "Monoton", cursive;
     font-size: 2rem;
-    color: var(--rosa);
-    text-shadow: 0 0 10px var(--rosa);
+    color: var(--rosa-fuerte);
 }
 
 .eslogan {
     font-family: "VT323", monospace;
     font-size: 1.2rem;
-    color: var(--cian);
+    color: var(--azul);
 }
 
 .cabecera .nav-link {
@@ -76,23 +69,29 @@ body {
 }
 
 .cabecera .nav-link.active {
-    color: var(--cian);
+    color: var(--azul);
 }
 
-
-/* ===== CAJAS (mostrador y tarjetas) ===== */
+.btn-outline-danger {
+    --bs-btn-color: var(--rosa-fuerte);
+    --bs-btn-border-color: var(--rosa);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--rosa);
+    --bs-btn-hover-border-color: var(--rosa);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-active-bg: var(--rosa);
+    --bs-btn-active-border-color: var(--rosa);
+}
 
 .mostrador {
     border: 2px solid var(--rosa);
-    box-shadow: 0 0 15px var(--rosa);
 }
 
-/* buscador y selects con los colores de la app */
 .form-control,
 .form-select {
     background-color: var(--caja);
     color: var(--texto);
-    border: 1px solid var(--cian);
+    border: 1px solid var(--azul);
 }
 
 .mostrador,
@@ -101,26 +100,18 @@ body {
     color: var(--texto);
 }
 
-
-/* ===== CINTAS DEL CATÁLOGO (cajas VHS en una estantería) ===== */
-
-/* cartel de neón encima de la estantería */
 .cartel {
     font-family: "Monoton", cursive;
-    color: var(--rosa);
-    text-shadow: 0 0 8px var(--rosa);
+    color: var(--rosa-fuerte);
 }
 
-/* la estantería: un mueble negro con un marco alrededor */
 .lista-pelis {
     background-color: var(--mueble);
     border: 14px solid var(--mueble-borde);
-    border-radius: 8px;
+    border-radius: 18px;
     padding: 20px 10px 10px;
 }
 
-/* cada fila de cintas está apoyada en una balda:
-   el borde rosa neón es la tabla y la sombra de debajo es su canto */
 .lista-pelis li {
     border-bottom: 12px solid var(--balda);
     box-shadow: 0 6px 0 var(--canto);
@@ -128,48 +119,72 @@ body {
     padding-bottom: 6px;
 }
 
-/* la caja de plástico negro, con los lados gruesos */
 .lomo {
     position: relative;
     aspect-ratio: 2 / 3;
-    background-color: var(--plastico);
-    border-left: 7px solid #000000;
-    border-right: 7px solid #000000;
-    border-radius: 3px;
+    background-color: var(--balda);
+    border: 6px solid var(--plastico);
+    border-radius: 16px;
     cursor: pointer;
 }
 
-/* la carátula, por delante de la cinta */
 .caja-vhs-frente {
     position: absolute;
     inset: 0;
     z-index: 2;
     overflow: hidden;
+    border-radius: 10px;
 }
 
-/* el borde de cartón de la funda */
 .filtro-acartonado {
     border: 8px solid var(--carton);
     pointer-events: none;
+    border-radius: 10px;
 }
 
-/* la cinta negra que está dentro de la caja */
 .vhs-cassette {
     position: absolute;
-    inset: 0;
+    top: 4%;
+    left: 12%;
+    width: 76%;
+    height: 34%;
     z-index: 1;
-    background-color: #292929;
-    border: 2px solid #080808;
-    border-radius: 3px;
-    transition: transform 0.2s;
+    border-radius: 6px;
+    border: 2px solid var(--rosa-fuerte);
+    background:
+        linear-gradient(var(--rosa-fuerte) 0 0) center 14% / 54% 13% no-repeat,
+        linear-gradient(145deg, #555555, #151515 62%, #292929);
+    box-shadow: inset 0 0 0 2px #555555, 0 3px 4px rgba(0, 0, 0, 0.6);
+    transition: transform 0.25s ease;
 }
 
-/* al pasar el ratón la cinta asoma por arriba */
+.vhs-cassette::before,
+.vhs-cassette::after {
+    content: "";
+    position: absolute;
+}
+
+.vhs-cassette::before {
+    inset: 37% 7% 13%;
+    background:
+        radial-gradient(circle at 18% 50%, #111111 0 11%, #dddddd 12% 19%, #555555 20% 27%, #151515 28% 42%, transparent 44%),
+        radial-gradient(circle at 82% 50%, #111111 0 11%, #dddddd 12% 19%, #555555 20% 27%, #151515 28% 42%, transparent 44%);
+}
+
+.vhs-cassette::after {
+    top: 44%;
+    left: 43%;
+    width: 14%;
+    height: 25%;
+    border: 1px solid #999999;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #bbbbbb, #333333 30% 70%, #bbbbbb);
+}
+
 .lomo:hover .vhs-cassette {
-    transform: translateY(-8%);
+    transform: translateY(-85%);
 }
 
-/* pegatina de "Rebobinada" cuando la peli está vista */
 .pegatina {
     position: absolute;
     right: 10px;
@@ -180,25 +195,22 @@ body {
     transform: rotate(4deg);
 }
 
-/* título y géneros (en la estantería y en favoritas) */
 .titulo-cinta {
-    font-family:
-
+    font-family: "Permanent Marker", cursive;
 }
 
 .generos-cinta {
     font-family: "VT323", monospace;
     font-size: 1.05rem;
-    color: var(--cian);
+    color: var(--azul);
 }
 
-/* encima del mueble negro, el texto siempre claro */
 .lista-pelis .titulo-cinta {
-    color: var(--etiqueta);
+    color: var(--texto-estante);
 }
 
 .lista-pelis .generos-cinta {
-    color: var(--amarillo);
+    color: var(--generos-estante);
 }
 
 .btn-corazon {
@@ -207,10 +219,6 @@ body {
     text-decoration: none;
 }
 
-
-/* ===== TELE (ventana modal) ===== */
-
-/* el .modal de Bootstrap está escondido; con la clase "abierto" lo enseño */
 .popup.abierto {
     display: block;
     background-color: rgba(0, 0, 0, 0.75);

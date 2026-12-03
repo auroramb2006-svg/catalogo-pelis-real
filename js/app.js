@@ -1,19 +1,20 @@
-// ===== API =====
 const urlApi = "https://api.themoviedb.org/3/movie/popular?language=es-ES"
 const urlImagenes = "https://image.tmdb.org/t/p/w500"
 
-
-// ===== ESTADO =====
-// Decisión: los datos viven en variables y no en el HTML, porque así
-// renderizar() puede volver a pintar todo a partir de ellas
 let pelis = []
 let filtroActivo = "todas"
 let textoBuscado = ""
 let generoActivo = "todos"
 let ordenActivo = "titulo"
 
+function paginas(pagina) {
+    return urlApi + "&page=" + pagina
+}
 
-// ===== ELEMENTOS =====
+const numPaginas = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+const paginasUrl = numPaginas.map((p) => paginas(p))
+
 const listaPelis = document.querySelector(".lista-pelis")
 const filtros = document.querySelector(".filtros")
 const botonesFiltro = filtros.querySelectorAll("button")
@@ -28,6 +29,10 @@ const contadorTotal = document.querySelector(".contador-total")
 const contadorVistas = document.querySelector(".contador-vistas")
 const contadorFavoritas = document.querySelector(".contador-favoritas")
 
+const canal = document.querySelector(".canal")
+const btnCanalAnterior = document.querySelector(".btn-canal-anterior")
+const btnCanalSiguiente = document.querySelector(".btn-canal-siguiente")
+
 const popup = document.querySelector(".popup")
 const infoPeli = document.querySelector(".info-peli")
 const estrellas = document.querySelector(".estrellas")
@@ -36,39 +41,31 @@ const btnCerrar = document.querySelector(".btn-cerrar")
 const btnModalVista = document.querySelector(".btn-modal-vista")
 const btnModalFavorita = document.querySelector(".btn-modal-favorita")
 
+function cargarPelis() {
+    paginasUrl.forEach(async (url) => {
+        try {
+            const respuesta = await fetch(url, {
+                headers: { Authorization: `Bearer ${token}` }
+            })
 
-// ===== LLAMADA A LA API =====
-// Decisión: async/await con try/catch, porque se lee de arriba abajo
-// (y no .then().then(), porque así el error se gestiona en un solo sitio)
-async function cargarPelis() {
-    try {
-        const respuesta = await fetch(urlApi, {
-            headers: { Authorization: `Bearer ${token}` }
-        })
+            if (!respuesta.ok) {
+                throw new Error(`código ${respuesta.status}`)
+            }
 
-        // fetch no da error con un 401 o un 404, por eso lo compruebo yo
-        if (!respuesta.ok) {
-            throw new Error(`código ${respuesta.status}`)
+            const datos = await respuesta.json()
+           pelis.push(...datos.results)
+            renderizar()
         }
-
-        const datos = await respuesta.json()
-        pelis = datos.results
-        renderizar()
-    }
-    catch (error) {
-        // el error se enseña en pantalla, no solo en la consola
-        mensajeApi.innerHTML = `No se pudieron cargar las películas (${error.message}). Recarga la página.`
-        mensajeApi.classList.remove("d-none")
-    }
-    finally {
-        cargando.classList.add("d-none")
-    }
+        catch (error) {
+            mensajeApi.innerHTML = `No se pudieron cargar las películas (${error.message}). Recarga la página.`
+            mensajeApi.classList.remove("d-none")
+        }
+        finally {
+            cargando.classList.add("d-none")
+        }
+    });
 }
 
-
-// ===== CATÁLOGO =====
-// Decisión: filter, porque devuelve un array nuevo
-// y así "pelis" (lo que llegó de la API) no se modifica nunca
 function visibles() {
     let lista = pelis
 
@@ -79,7 +76,6 @@ function visibles() {
         lista = lista.filter((p) => esVista(p.id) == false)
     }
 
-    // desestructuración: de cada peli solo saco "title"
     lista = lista.filter(({ title }) => title.toLowerCase().includes(textoBuscado))
 
     if (generoActivo !== "todos") {
@@ -89,8 +85,6 @@ function visibles() {
     return ordenar(lista)
 }
 
-// Decisión: sort sobre una copia [...lista], porque sort es mutable
-// (cambia el array) y no quiero cambiar el orden de "pelis"
 function ordenar(lista) {
     const copia = [...lista]
 
@@ -110,7 +104,6 @@ function ordenar(lista) {
 function renderizar() {
     listaPelis.innerHTML = ""
 
-    // Decisión: classList para marcar el filtro activo (y no style)
     botonesFiltro.forEach(boton => {
         if (boton.dataset.filtro == filtroActivo) {
             boton.classList.add("active")
@@ -122,7 +115,6 @@ function renderizar() {
 
     let visible = visibles()
 
-    // Decisión: el HTML de cada cinta se crea con template literals a partir de los datos
     visible.forEach(peli => {
         const cinta = document.createElement("li")
         cinta.classList.add("col")
@@ -151,8 +143,8 @@ function renderizar() {
             </div>
             <div class="text-center mt-2">
                 <h2 class="titulo-cinta h6 mb-0">${peli.title}</h2>
-                <p class="generos-cinta small mb-1">${nombresGeneros(peli)}</p>
-                <button class="btn-corazon btn btn-sm btn-outline-danger" data-accion="favorita">${corazon}</button>
+                <p class="generos-cinta mb-1">${nombresGeneros(peli)}</p>
+                <button class="btn-corazon btn btn-link text-danger p-0" data-accion="favorita">${corazon}</button>
             </div>`
 
         listaPelis.appendChild(cinta)
@@ -171,15 +163,11 @@ function renderizar() {
     contadorFavoritas.innerHTML = memoria.favoritas.length
 }
 
-
-// ===== EVENTOS =====
-// input: la lista cambia mientras escribo
 buscador.addEventListener("input", function (e) {
     textoBuscado = e.target.value.toLowerCase()
     renderizar()
 })
 
-// change: cuando elijo otra opción del select
 selectGenero.addEventListener("change", function (e) {
     generoActivo = e.target.value
     renderizar()
@@ -199,15 +187,12 @@ filtros.addEventListener("click", function (e) {
     }
 })
 
-// Decisión: delegación de eventos (un solo listener en la lista), porque las cintas
-// se crean de nuevo en cada renderizar() (y no un listener por cinta)
 listaPelis.addEventListener("click", function (e) {
     const pulsado = e.target.closest("[data-accion]")
 
     if (pulsado !== null) {
         const id = pulsado.closest("li").dataset.id
 
-        // el corazón tiene su propio data-accion, por eso pulsarlo NO abre la tele
         if (pulsado.dataset.accion == "favorita") {
             const peli = pelis.find((p) => p.id == id)
             alternarFavorita(peli)
@@ -219,10 +204,11 @@ listaPelis.addEventListener("click", function (e) {
     }
 })
 
-
-// ===== POPUP (tele) =====
 function abrirFicha(id) {
     const peli = pelis.find((p) => p.id == id)
+const numero = visibles().findIndex((p)=> p.id==id)+1
+canal.innerHTML= `CH ${numero} PLAY`
+
 
     infoPeli.innerHTML = `
         <div class="row g-3">
@@ -245,6 +231,42 @@ function abrirFicha(id) {
     pintarFicha(id)
     popup.classList.add("abierto")
 }
+
+function cambiarCanal(salto){
+const lista = visibles()
+
+const posicion = lista.findIndex((p)=> p.id == estrellas.dataset.id)
+
+let nueva = posicion + salto
+
+if(nueva<0){
+    nueva = lista.length -1
+}
+else if (nueva >= lista.length){
+    nueva = 0
+}
+
+abrirFicha(lista[nueva].id)
+
+
+}
+
+
+btnCanalSiguiente.addEventListener("click", function(){
+cambiarCanal(1)
+
+
+
+})
+
+
+btnCanalAnterior.addEventListener("click", function(){
+cambiarCanal(-1)
+
+})
+
+
+
 
 function pintarFicha(id) {
     if (esVista(id)) {
@@ -281,10 +303,17 @@ popup.addEventListener("click", function (e) {
     }
 })
 
-// keydown (teclado): Escape cierra la tele
 document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
         popup.classList.remove("abierto")
+    }
+
+    else if(e.key === "ArrowRight" && popup.classList.contains("abierto") ){
+        cambiarCanal(1)
+    }
+
+    else if(e.key === "ArrowLeft" && popup.classList.contains("abierto")){
+        cambiarCanal(-1)
     }
 })
 
@@ -317,6 +346,4 @@ estrellas.addEventListener("click", function (e) {
     }
 })
 
-
-// ===== INICIO =====
 cargarPelis()

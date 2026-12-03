@@ -1,5 +1,3 @@
-// ===== PANTALLA DE FAVORITAS =====
-// (memoria, guardar() y nombresGeneros() están en comun.js)
 const urlImagenes = "https://image.tmdb.org/t/p/w500"
  
 const listaFavs = document.querySelector(".lista-favs")
@@ -7,8 +5,6 @@ const sinFavs = document.querySelector(".sin-favs")
 const totalFavs = document.querySelector(".total-favs")
 const mediaFavs = document.querySelector(".media-favs")
  
- 
-// ===== PINTAR =====
 function renderizarFavoritas() {
     listaFavs.innerHTML = ""
  
@@ -47,16 +43,11 @@ function renderizarFavoritas() {
     else {
         sinFavs.classList.add("d-none")
  
-        // Decisión: reduce, porque convierte el array en un solo número (la suma)
-        // (y no un for con una variable suma)
         const suma = memoria.favoritas.reduce((acumulado, peli) => acumulado + peli.vote_average, 0)
         mediaFavs.innerHTML = Math.round(suma / total)
     }
 }
  
- 
-// ===== EVENTOS =====
-// delegación: un solo listener para todos los botones ✕
 listaFavs.addEventListener("click", function (e) {
     const boton = e.target.closest(".btn-quitar")
  
@@ -69,7 +60,5 @@ listaFavs.addEventListener("click", function (e) {
     }
 })
  
- 
-// ===== INICIO =====
 renderizarFavoritas()
  
