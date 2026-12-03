@@ -4,97 +4,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Videoclub Rebobina - Mi catálogo de pelis</title>
+    <title>VHS-collect - Catálogo de pelis</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Monoton&family=Permanent+Marker&family=VT323&family=Rubik:wght@400;600;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Monoton&family=Permanent+Marker&family=VT323&display=swap"
         rel="stylesheet">
     <link href="css/estilos.css" rel="stylesheet">
 </head>
 
 <body data-bs-theme="dark">
 
-    <!-- ===== Cabecera ===== -->
-    <nav class="cabecera navbar sticky-top shadow">
+    <!-- ===== Barra de navegación (igual en las dos pantallas) ===== -->
+    <nav class="cabecera navbar navbar-expand sticky-top">
         <div class="container flex-wrap gap-2">
-            <span class="navbar-brand logo">VHS-collect</span>
+            <a class="navbar-brand logo" href="index.html">VHS-collect</a>
             <span class="navbar-text eslogan d-none d-lg-inline">videoclub · desde 1985</span>
+            <ul class="navbar-nav ms-auto gap-2">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Catálogo</a></li>
+                <li class="nav-item"><a class="nav-link" href="favoritos.html">♥ Favoritas</a></li>
+            </ul>
+            <button id="btn-tema" class="btn btn-sm btn-outline-info">Cambiar tema</button>
         </div>
     </nav>
 
     <main class="container py-4">
 
         <!-- ===== Mostrador ===== -->
-        <div class="mostrador card shadow mb-4">
-            <div class="card-body p-4">
-                <div class="row align-items-center g-4">
-
+        <div class="mostrador card border-info mb-4">
+            <div class="card-body">
+                <div class="row align-items-center g-3">
                     <div class="col-12 col-md-6">
                         <span class="badge text-bg-warning mb-2">📼 Tu estantería</span>
-                        <h1 class="h3 fw-bold mb-1">Rebobina las pelis que ya has visto</h1>
-                        <p class="text-body-secondary mb-0">Pulsa una cinta para verla en la tele, ponle corazón a tus
-                            favoritas y puntúala.</p>
+                        <h1 class="h3 fw-bold">Rebobina las pelis que ya has visto</h1>
+                        <p class="mb-0">Pulsa una cinta para verla en la tele, ponle corazón a tus favoritas y puntúala.</p>
                     </div>
-
                     <div class="col-12 col-md-6">
                         <div class="row text-center g-2">
                             <div class="col-4">
-                                <div class="border rounded-3 py-2">
-                                    <div class="contador-total display-6 fw-bold">0</div>
-                                    <small class="text-body-secondary">cintas</small>
+                                <div class="border rounded py-2">
+                                    <div class="contador-total fs-2 fw-bold">0</div>
+                                    <small>cintas</small>
                                 </div>
                             </div>
                             <div class="col-4">
-                                <div class="border border-info rounded-3 py-2">
-                                    <div class="contador-vistas display-6 fw-bold text-info">0</div>
-                                    <small class="text-body-secondary">vistas</small>
+                                <div class="border border-info rounded py-2">
+                                    <div class="contador-vistas fs-2 fw-bold text-info">0</div>
+                                    <small>vistas</small>
                                 </div>
-
                             </div>
                             <div class="col-4">
-                                <div class="border border-danger rounded-3 py-2">
-                                    <div class="contador-favoritas display-6 fw-bold text-danger">0</div>
-                                    <small class="text-body-secondary">favoritas</small>
+                                <div class="border border-danger rounded py-2">
+                                    <div class="contador-favoritas fs-2 fw-bold text-danger">0</div>
+                                    <small>favoritas</small>
                                 </div>
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
 
-        <!-- ===== Catálogo ===== -->
-        <section class="catalogo">
-            <div class="mensaje-api alert alert-warning d-none" role="alert">No se pudieron cargar las películas. Revisa el token en js/api.js.</div>
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                    <div class="filtros btn-group" role="group">
-                        <button class="btn btn-sm btn-outline-light active" data-filtro="todas">Todas</button>
-                        <button class="btn btn-sm btn-outline-light" data-filtro="vistas">Vistas</button>
-                        <button class="btn btn-sm btn-outline-light" data-filtro="por_ver">Pendientes</button>
-                        <button class="btn btn-sm btn-outline-light" data-filtro="favoritas">♥ Favoritas</button>
-                    </div>
-                    <span class="badge rounded-pill text-bg-secondary">Mostrando <span class="cantidad">0</span>
-                        cintas</span>
-                </div>
+        <!-- ===== Buscar, filtrar por género y ordenar ===== -->
+        <div class="row g-2 mb-3">
+            <div class="col-12 col-md-6">
+                <input class="buscador form-control" type="search" placeholder="Buscar peli por título...">
             </div>
+            <div class="col-6 col-md-3">
+                <select class="select-genero form-select">
+                    <option value="todos">Todos los géneros</option>
+                    <option value="28">Acción</option>
+                    <option value="16">Animación</option>
+                    <option value="12">Aventura</option>
+                    <option value="878">Ciencia ficción</option>
+                    <option value="35">Comedia</option>
+                    <option value="80">Crimen</option>
+                    <option value="18">Drama</option>
+                    <option value="10751">Familia</option>
+                    <option value="14">Fantasía</option>
+                    <option value="9648">Misterio</option>
+                    <option value="10749">Romance</option>
+                    <option value="53">Suspense</option>
+                    <option value="27">Terror</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-3">
+                <select class="select-orden form-select">
+                    <option value="titulo">Título (A-Z)</option>
+                    <option value="puntuacion">Mejor puntuación</option>
+                    <option value="estreno">Más recientes</option>
+                </select>
+            </div>
+        </div>
 
-            <ul class="lista-pelis list-unstyled row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3"></ul>
+        <!-- ===== Filtros vistas / pendientes ===== -->
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+            <div class="filtros btn-group">
+                <button class="btn btn-sm btn-outline-info active" data-filtro="todas">Todas</button>
+                <button class="btn btn-sm btn-outline-info" data-filtro="vistas">Vistas</button>
+                <button class="btn btn-sm btn-outline-info" data-filtro="por_ver">Pendientes</button>
+            </div>
+            <span class="badge rounded-pill text-bg-secondary">Mostrando <span class="cantidad">0</span> cintas</span>
+        </div>
 
-            <div class="mensaje-vacio alert alert-secondary text-center d-none">No hay ninguna cinta en esta
-                estantería... 📭</div>
-        </section>
+        <!-- Mientras se cargan las pelis -->
+        <div class="cargando text-center text-info py-5">
+            <div class="spinner-border"></div>
+            <p class="pantalla mt-2">Rebobinando cintas... ◀◀</p>
+        </div>
+
+        <!-- Si falla la carga (el texto lo pone app.js) -->
+        <div class="mensaje-api alert alert-danger d-none"></div>
+
+        <!-- ===== Catálogo ===== -->
+        <h2 class="cartel text-center fs-3 mb-3">Novedades</h2>
+        <ul class="lista-pelis list-unstyled row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3"></ul>
+
+        <div class="mensaje-vacio alert alert-secondary text-center d-none">No hay ninguna cinta que coincida 📭</div>
 
     </main>
 
-    <footer class="text-center py-3 text-body-secondary pantalla">
+    <footer class="text-center py-3 pantalla">
         <div>Por favor, rebobine antes de devolver ◀◀</div>
-        <small class="d-block mt-2">Este producto utiliza la API de
-            <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDb</a>,
-            pero no está respaldado ni certificado por TMDb.</small>
+        <small>Este producto utiliza la API de TMDb, pero no está respaldado ni certificado por TMDb.</small>
     </footer>
 
     <!-- ===== Popup (tele) ===== -->
@@ -103,39 +134,23 @@
             <div class="modal-content tele">
 
                 <div class="pantalla-tele">
-                    <div class="contenido-tele d-flex flex-column">
-                        <div class="info-peli"></div>
-                        <p class="mb-0">TU NOTA:</p>
-                        <div class="estrellas">
-                            <button class="estrella" data-nota="1">★</button>
-                            <button class="estrella" data-nota="2">★</button>
-                            <button class="estrella" data-nota="3">★</button>
-                            <button class="estrella" data-nota="4">★</button>
-                            <button class="estrella" data-nota="5">★</button>
-                        </div>
+                    <div class="info-peli"></div>
+                    <p class="mb-0">TU NOTA:</p>
+                    <div class="estrellas">
+                        <button class="estrella" data-nota="1">★</button>
+                        <button class="estrella" data-nota="2">★</button>
+                        <button class="estrella" data-nota="3">★</button>
+                        <button class="estrella" data-nota="4">★</button>
+                        <button class="estrella" data-nota="5">★</button>
                     </div>
-                    <span class="canal">CH 03 ▶ PLAY</span>
                 </div>
 
-                <span class="marca-tele">REBOBINA</span>
+                <p class="marca-tele text-center my-2">REBOBINA</p>
 
-                <div class="row align-items-center g-3">
-                    <div class="col-auto d-none d-sm-block logos-tele">VHS<br>HQ</div>
-                    <div class="col">
-                        <div class="ranura">
-                            <span>VIDEO RECORDER</span>
-                            <small class="ranura-titulo"></small>
-                        </div>
-
-                        <div class="d-flex justify-content-center gap-2 mt-2">
-                            <button class="btn-cerrar btn btn-sm btn-dark">⏻ OFF</button>
-                            <button class="btn-modal-favorita btn btn-sm btn-outline-danger" data-id="">♥ FAV</button>
-                            <button class="btn-modal-vista btn btn-sm btn-outline-primary" data-id="">✓ VISTA</button>
-                        </div>
-                    </div>
-                    <div class="col-auto d-none d-sm-block">
-                        <div class="altavoz"></div>
-                    </div>
+                <div class="d-flex justify-content-center gap-2">
+                    <button class="btn-cerrar btn btn-sm btn-dark">⏻ OFF</button>
+                    <button class="btn-modal-favorita btn btn-sm btn-outline-danger">♥ FAV</button>
+                    <button class="btn-modal-vista btn btn-sm btn-outline-primary">✓ VISTA</button>
                 </div>
 
             </div>
@@ -143,6 +158,7 @@
     </div>
 
     <script src="js/api.js"></script>
+    <script src="js/comun.js"></script>
     <script src="js/app.js"></script>
 </body>
 

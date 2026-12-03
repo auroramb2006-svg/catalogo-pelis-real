@@ -1,255 +1,241 @@
-/* ===== Ambientación: videoclub retro de los 80 ===== */
+/* ===== PALETA (cambiando estos colores cambia toda la aplicación) ===== */
 
+/* Decisión: los colores en variables de :root, porque así se cambian desde un solo sitio
+   (y no escritos en cada regla, porque habría que buscarlos uno a uno) */
 :root {
-    --neon-rosa: #ff2a9d;
-    --neon-cian: #19e6ff;
-    --fondo: #0d0221;
-    --morado: #261447;
+    --fondo: #0e0e10;
+    --caja: #18181c;
+    --texto: #f3eaff;
+    --rosa: #ff2a9d;
+    --cian: #19e6ff;
+    --amarillo: #ffd23f;
+    --tele: #e8dc5a;
+    --plastico: #111111;
+    --etiqueta: #f1e7cf;
+    --carton: #976935;
+    --mueble: #1c1c21;
+    --mueble-borde: #000000;
+    --balda: #ff2a9d;
+    --canto: #7a1450;
 }
+
+/* Modo claro: solo cambio los colores de la paleta */
+[data-bs-theme="light"] {
+    --fondo: #f5f5f5;
+    --caja: #ffffff;
+    --texto: #2a1640;
+    --rosa: #f877bc;
+    --cian: #81ecff;
+    --mueble: #dfdffd;
+    --mueble-borde: #bebdd3;
+    --etiqueta: #330e57;
+
+  
+}
+
+
+/* ===== GENERAL ===== */
 
 body {
-    min-height: 100vh;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #f3eaff;
+    font-family: "Rubik", sans-serif;
     background-color: var(--fondo);
+    color: var(--texto);
 }
 
+/* letra de tele antigua */
 .pantalla {
     font-family: "VT323", monospace;
     font-size: 1.3rem;
-    letter-spacing: 1px;
 }
 
-/* ===== Cabecera con neón ===== */
+
+/* ===== CABECERA ===== */
 
 .cabecera {
-    background-color: rgba(13, 2, 33, 0.9);
-    border-bottom: 2px solid var(--neon-rosa);
-    box-shadow: 0 0 20px rgba(255, 42, 157, 0.4);
+    background-color: var(--fondo);
+    border-bottom: 2px solid var(--rosa);
 }
 
 .logo {
     font-family: "Monoton", cursive;
     font-size: 2rem;
-    color: var(--neon-rosa);
-    text-shadow: 0 0 1px var(--neon-rosa), 0 0 5px var(--neon-rosa);
+    color: var(--rosa);
+    text-shadow: 0 0 10px var(--rosa);
 }
 
 .eslogan {
     font-family: "VT323", monospace;
     font-size: 1.2rem;
-    color: var(--neon-cian);
+    color: var(--cian);
 }
+
+.cabecera .nav-link {
+    font-family: "VT323", monospace;
+    font-size: 1.3rem;
+    color: var(--texto);
+}
+
+.cabecera .nav-link.active {
+    color: var(--cian);
+}
+
+
+/* ===== CAJAS (mostrador y tarjetas) ===== */
 
 .mostrador {
-    background: linear-gradient(135deg, var(--morado), #3a0f5c);
-    border: 1px solid rgba(25, 230, 255, 0.4);
+    border: 2px solid var(--rosa);
+    box-shadow: 0 0 15px var(--rosa);
 }
 
-/* ===== Filtros ===== */
+/* buscador y selects con los colores de la app */
+.form-control,
+.form-select {
+    background-color: var(--caja);
+    color: var(--texto);
+    border: 1px solid var(--cian);
+}
 
-/* ===== Pila de cintas VHS (vistas desde el lomo) ===== */
+.mostrador,
+.ficha-fav {
+    background-color: var(--caja);
+    color: var(--texto);
+}
 
+
+/* ===== CINTAS DEL CATÁLOGO (cajas VHS en una estantería) ===== */
+
+/* cartel de neón encima de la estantería */
+.cartel {
+    font-family: "Monoton", cursive;
+    color: var(--rosa);
+    text-shadow: 0 0 8px var(--rosa);
+}
+
+/* la estantería: un mueble negro con un marco alrededor */
 .lista-pelis {
-    position: relative;
-    margin: 0 auto;
-    padding: 0;
-    list-style: none;
-    width: 100%;
-    border-radius: 5px;
-    background-color: #452b1b;
-    background-image:
-        linear-gradient(90deg, #29170e 0 16px, transparent 16px calc(100% - 16px), #29170e calc(100% - 16px)),
-        repeating-linear-gradient(90deg, rgba(255, 221, 175, 0.035) 0 2px, transparent 2px 12px, rgba(20, 9, 4, 0.05) 12px 14px, transparent 14px 45px);
-    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+    background-color: var(--mueble);
+    border: 14px solid var(--mueble-borde);
+    border-radius: 8px;
+    padding: 20px 10px 10px;
 }
 
+/* cada fila de cintas está apoyada en una balda:
+   el borde rosa neón es la tabla y la sombra de debajo es su canto */
 .lista-pelis li {
-    position: relative;
-    padding-bottom: 15px;
+    border-bottom: 12px solid var(--balda);
+    box-shadow: 0 6px 0 var(--canto);
+    margin-bottom: 18px;
+    padding-bottom: 6px;
 }
 
-.lista-pelis li::after {
-    content: "";
+/* la caja de plástico negro, con los lados gruesos */
+.lomo {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    background-color: var(--plastico);
+    border-left: 7px solid #000000;
+    border-right: 7px solid #000000;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+/* la carátula, por delante de la cinta */
+.caja-vhs-frente {
     position: absolute;
-    z-index: 0;
-    right: -8px;
-    bottom: 0;
-    left: -8px;
-    height: 14px;
-    background: linear-gradient(
-        to bottom,
-        #29170e 0 2px,
-        #a16b3f 2px 5px,
-        #704626 5px 10px,
-        #382014 10px 14px
-    );
-    box-shadow: 0 5px 6px rgba(0, 0, 0, 0.4);
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
 }
 
-.lista-pelis li > .d-flex {
-    position: relative;
+/* el borde de cartón de la funda */
+.filtro-acartonado {
+    border: 8px solid var(--carton);
+    pointer-events: none;
+}
+
+/* la cinta negra que está dentro de la caja */
+.vhs-cassette {
+    position: absolute;
+    inset: 0;
     z-index: 1;
-}
-
-.lista-pelis .lomo:hover {
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
-}
-
-/* letras grabadas en el plástico */
-
-.marca {
-    position: absolute;
-    left: 6px;
-    font-family: Arial, sans-serif;
-    font-size: 0.6rem;
-    font-weight: bold;
-    color: #555;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-}
-
-/* Pegatina que aparece cuando la peli está vista */
-
-.pegatina {
-    position: absolute;
-    right: 18px;
-    top: -6px;
-    padding: 0 8px;
-    font-family: "VT323", monospace;
-    font-size: 1rem;
-    background-color: var(--neon-cian);
-    color: #000;
-    transform: rotate(4deg);
-    box-shadow: 2px 2px 0 #000;
-}
-
-/* Botón corazón */
-
-.btn-corazon {
-    font-size: 1.3rem;
-    line-height: 1;
-    color: #888;
-    background: none;
-    border: none;
+    background-color: #292929;
+    border: 2px solid #080808;
+    border-radius: 3px;
     transition: transform 0.2s;
 }
 
-.btn-corazon:hover {
-    transform: scale(1.2);
+/* al pasar el ratón la cinta asoma por arriba */
+.lomo:hover .vhs-cassette {
+    transform: translateY(-8%);
 }
 
-/* ===== Popup (ficha de la peli) ===== */
+/* pegatina de "Rebobinada" cuando la peli está vista */
+.pegatina {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 3;
+    font-family: "VT323", monospace;
+    font-size: 1rem;
+    transform: rotate(4deg);
+}
 
-/* El .modal de Bootstrap está escondido (display: none). Con la clase abierto lo enseño
-   con un fondo oscuro detrás, igual que .menu-cuenta.abierto en el examen. */
+/* título y géneros (en la estantería y en favoritas) */
+.titulo-cinta {
+    font-family:
 
+}
+
+.generos-cinta {
+    font-family: "VT323", monospace;
+    font-size: 1.05rem;
+    color: var(--cian);
+}
+
+/* encima del mueble negro, el texto siempre claro */
+.lista-pelis .titulo-cinta {
+    color: var(--etiqueta);
+}
+
+.lista-pelis .generos-cinta {
+    color: var(--amarillo);
+}
+
+.btn-corazon {
+    font-size: 1.6rem;
+    line-height: 1;
+    text-decoration: none;
+}
+
+
+/* ===== TELE (ventana modal) ===== */
+
+/* el .modal de Bootstrap está escondido; con la clase "abierto" lo enseño */
 .popup.abierto {
     display: block;
     background-color: rgba(0, 0, 0, 0.75);
 }
 
-.popup.abierto .modal-dialog {
-    animation: aparecer 0.25s ease-out;
-}
-
-/* la ficha entra como una cinta metiéndose en el vídeo */
-
-@keyframes aparecer {
-    from { transform: translateY(-30px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
-}
-
-/* ===== La tele amarilla con vídeo incorporado ===== */
-
-/* un poco más ancha que el modal normal de Bootstrap */
-
-.popup .modal-dialog {
-    max-width: 680px;
-}
-
 .tele {
-    position: relative;
-    width: 100%;
-    pointer-events: auto; /* el modal-dialog de Bootstrap desactiva los clics, aquí los vuelvo a activar */
-    padding: 28px 30px 18px;
-    border-radius: 26px 26px 16px 16px;
-    background: linear-gradient(160deg, #f2e76b, #d8c94a 60%, #b9ab35);
-    box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.15), 0 20px 40px rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 20px;
+    background-color: var(--tele);
     color: #3b3510;
 }
 
-/* La pantalla del tubo: esquinas redondeadas y un poco abombada */
-
 .pantalla-tele {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    border-radius: 34px / 26px;
-    overflow: hidden;
-    background: #10204a;
-    border: 10px solid #2b2a22;
-    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.9);
-}
-
-/* las rayitas horizontales de las teles antiguas, por encima de todo */
-
-.pantalla-tele::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 4px);
-    pointer-events: none;
-}
-
-/* Lo que sale en la pantalla: letras de tele con brillo */
-
-.contenido-tele {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    gap: 18px;
-    padding: 24px 26px;
-    overflow-y: auto;
+    padding: 20px;
+    border: 8px solid #2b2a22;
+    border-radius: 20px;
+    background-color: #10204a;
+    color: #e8f1ff;
     font-family: "VT323", monospace;
     font-size: 1.15rem;
-    line-height: 1.15;
-    color: #e8f1ff;
-    text-shadow: 0 0 6px rgba(150, 200, 255, 0.8);
-    background: radial-gradient(circle at 50% 40%, #23408a, #0b1430 80%);
-    transition: opacity 0.3s;
-}
-
-.contenido-tele p {
-    margin-bottom: 6px;
 }
 
 .modal-titulo {
     font-family: "VT323", monospace;
-    font-size: 2rem;
-    color: #ffd23f;
-    text-transform: uppercase;
-}
-
-.canal {
-    position: absolute;
-    top: 10px;
-    right: 22px;
-    font-family: "VT323", monospace;
-    font-size: 1.2rem;
-    color: #6dff7a;
-    text-shadow: 0 0 6px #6dff7a;
-    z-index: 3;
-}
-
-.modal-portada {
-    flex: 0 0 170px;
-    width: 170px;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    align-self: flex-start;
-    border-radius: 3px;
-    background: #111;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+    color: var(--amarillo);
 }
 
 .estrella {
@@ -257,156 +243,14 @@ body {
     color: #4a5a80;
     background: none;
     border: none;
-    padding: 0 2px;
 }
 
 .estrella.encendida {
-    color: #ffd23f;
-    text-shadow: 0 0 8px #ffd23f;
+    color: var(--amarillo);
 }
 
-/* Marca de la tele, como el MATSUI de la foto */
-
 .marca-tele {
-    display: block;
-    margin: 8px 0 6px;
-    text-align: center;
     font-family: Georgia, serif;
     font-weight: bold;
     letter-spacing: 3px;
-    color: #4a4313;
-}
-
-.logos-tele {
-    display: flex;
-    flex-direction: column;
-    font-family: Arial, sans-serif;
-    font-size: 0.75rem;
-    font-weight: bold;
-    font-style: italic;
-}
-
-/* la ranura donde entra la cinta */
-
-.ranura {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 6px;
-    border-radius: 3px;
-    background: #ece28a;
-    border: 2px solid #b5a73a;
-    box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.25);
-    font-family: Georgia, serif;
-    font-size: 0.85rem;
-}
-
-/* el título de la cinta que hay dentro, escrito a rotulador */
-
-.ranura-titulo {
-    font-family: "Permanent Marker", cursive;
-    font-size: 0.8rem;
-    color: #2b50c8;
-}
-
-/* las rejillas del altavoz */
-
-.altavoz {
-    width: 70px;
-    height: 54px;
-    border-radius: 6px;
-    background: repeating-linear-gradient(90deg, #b9ab35 0 3px, #8e8226 3px 6px);
-}
-
-/* En el móvil la tele es más pequeña y la info va en columna */
-
-@media (max-width: 576px) {
-    .tele { padding: 16px 14px 12px; }
-    .pantalla-tele { aspect-ratio: auto; height: 400px; }
-    .contenido-tele { flex-direction: column; padding: 40px 18px 18px; }
-    .modal-portada { width: 130px; flex-basis: auto; }
-    .altavoz, .logos-tele { display: none; }
-}
-
-/* Las VHS van de pie, una junto a otra sobre cada balda */
-
-.lista-pelis .lomo {
-    position: relative;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    margin: 4px 0 0;
-    padding: 0;
-    border-radius: 3px;
-    background: linear-gradient(#2a2a2a, #0b0b0b 12%, #161616 85%, #000);
-    border-left: 7px solid #050505;
-    border-right: 7px solid #050505;
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.8);
-    cursor: pointer;
-    transition: box-shadow 0.2s ease;
-    z-index: 101;
-}
-
-.lista-pelis .portada-vhs {
-    display: block;
-    position: relative;
-    border-radius: inherit;
-
-}
-
-.lista-pelis .caja-vhs-frente {
-    position: absolute;
-    z-index: 2;
-    inset: 0;
-    overflow: hidden;
-    border-radius: inherit;
-}
-
-.lista-pelis .vhs-cassette {
-    position: absolute;
-    z-index: 1;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: auto;
-    height: 100%;
-    clip-path: inset(-7% 0 0);
-    border: 2px solid #080808;
-    border-radius: 3px;
-    background:
-        linear-gradient(180deg, #555 0 12%, #292929 13% 100%);
-    box-shadow: inset 0 0 0 2px #383838, 0 5px 12px rgba(0, 0, 0, 0.7);
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(100%);
-}
-
-.lista-pelis .lomo:hover .vhs-cassette,
-.lista-pelis .lomo:focus-within .vhs-cassette {
-    opacity: 1;
-    transform: translateY(-7%);
-}
-
-.lista-pelis li:hover {
-    z-index: 2;
-}
-
-.lista-pelis .filtro-acartonado {
-    border: 9px solid rgba(151, 105, 53, 0.58);
-    background-image:
-        linear-gradient(135deg, rgba(255, 244, 218, 0.08), transparent 40%, rgba(46, 27, 12, 0.2)),
-        repeating-linear-gradient(0deg, rgba(74, 49, 26, 0.07) 0 1px, transparent 1px 4px);
-    box-shadow:
-        inset 0 0 0 2px rgba(225, 192, 140, 0.55),
-        inset 0 0 18px rgba(40, 24, 10, 0.25);
-}
-
-.lista-pelis .btn-corazon {
-    align-self: center;
-    margin: 2px 0 0;
-}
-
-.lista-pelis .pegatina {
-    z-index: 3;
 }
