@@ -26,7 +26,7 @@ function renderizarFavoritas() {
                     <div class="col">
                         <h2 class="titulo-cinta h5">${peli.title}</h2>
                         <p class="generos-cinta mb-1">${nombresGeneros(peli)}</p>
-                        <span class="badge text-bg-warning">⭐ ${Math.round(peli.vote_average)}/10</span>
+                        <span class="badge text-bg-warning"> ${Math.round(peli.vote_average)}/10</span>
                     </div>
                     <div class="col-auto">
                         <button class="btn-quitar btn btn-sm btn-outline-danger">✕</button>

@@ -49,3 +49,5 @@ Las vistas, favoritas, notas y el tema los guardo en un objeto memoria en localS
 ## Arreglo
 
 En cambiarCanal he añadido que si la lista está vacía no haga nada, porque si estaba en Pendientes y marcaba como vista la última peli, al cambiar de canal se rompía.
+
+Durante el desarrollo del proyecto utilicé inteligencia artificial como apoyo. Me ayudó a crear el diseño visual del VHS, incluyendo la cinta, el casete y su animación, y también me sirvió para resolver dudas, entender partes del código y corregir o implementar algunas funciones. En general, facilitó el proceso y me ayudó a avanzar mientras aprendía cómo funciona el proyecto.

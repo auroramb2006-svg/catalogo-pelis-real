@@ -48,7 +48,7 @@ const btnModalVista = document.querySelector(".btn-modal-vista")
 const btnModalFavorita = document.querySelector(".btn-modal-favorita")
 
 //Cargar las pelis de la API
-//Decisión: forEach con async/await y try/catch, porque tengo que pedir las 10 URLs pero no necesito un array nuevo, solo hacer el fetch de cada una; con push(...datos.results) meto las pelis de esa página en pelis y renderizo para que se vayan viendo según llegan; si la respuesta no es ok lanzo un error para que el catch enseñe el mensaje, y en el finally quito el "cargando" pase lo que pase
+//Decisión: forEach con async/await y try/catch, porque tengo que pedir las 10 URLs pero no necesito un array nuevo, solo hacer el fetch de cada una; some evita repetir IDs al añadir resultados y renderizo para que las pelis se vayan viendo según llegan; si la respuesta no es ok lanzo un error para que el catch enseñe el mensaje, y en el finally quito el "cargando" pase lo que pase
 function cargarPelis() {
     paginasUrl.forEach(async (url) => {
         try {
@@ -61,7 +61,11 @@ function cargarPelis() {
             }
 
             const datos = await respuesta.json()
-           pelis.push(...datos.results)
+            datos.results.forEach((peli) => {
+                if (!pelis.some((cargada) => cargada.id == peli.id)) {
+                    pelis.push(peli)
+                }
+            })
             renderizar()
         }
         catch (error) {
@@ -246,7 +250,7 @@ canal.innerHTML= `CH ${numero} PLAY`
             <div class="col">
                 <h2 class="modal-titulo">${peli.title}</h2>
                 <span class="badge text-bg-warning">Estreno: ${peli.release_date}</span>
-                <span class="badge text-bg-info">⭐ ${Math.round(peli.vote_average)}/10</span>
+                <span class="badge text-bg-info"> ${Math.round(peli.vote_average)}/10</span>
                 <p class="mt-2 mb-1">${nombresGeneros(peli)}</p>
                 <p>${peli.overview}</p>
             </div>
