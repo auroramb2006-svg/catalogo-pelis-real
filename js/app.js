@@ -92,6 +92,7 @@ function visibles() {
         lista = lista.filter((p) => p.genre_ids.some((g) => g == generoActivo))
     }
 
+   
     return ordenar(lista)
 }
 
@@ -125,6 +126,7 @@ function renderizar() {
         else {
             boton.classList.remove("active")
         }
+       
     });
 
     let visible = visibles()
@@ -198,7 +200,7 @@ selectOrden.addEventListener("change", function (e) {
     renderizar()
 })
 
-//Cambiar entre Todas, Vistas y Por ver
+//Cambiar entre Todas, Vistas y Pendientes
 //Decisión: delegación de eventos con un solo click en el contenedor .filtros y target.closest("button"), porque así no pongo un listener a cada botón; compruebo que no sea null por si hago clic en el hueco entre botones, y saco el filtro del data-filtro
 filtros.addEventListener("click", function (e) {
     const boton = e.target.closest("button")
@@ -347,7 +349,14 @@ popup.addEventListener("click", function (e) {
 //Decisión: keydown en document, porque quiero que funcione esté donde esté el foco; miro e.key para saber qué tecla es y las flechas solo funcionan si la tele está abierta (contains("abierto"))
 document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-        popup.classList.remove("abierto")
+        if (popup.classList.contains("abierto")) {
+            popup.classList.remove("abierto")
+        }
+        else if (document.activeElement === buscador && buscador.value !== "") {
+            buscador.value = ""
+            textoBuscado = ""
+            renderizar()
+        }
     }
 
     else if(e.key === "ArrowRight" && popup.classList.contains("abierto") ){
